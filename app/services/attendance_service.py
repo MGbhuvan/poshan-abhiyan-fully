@@ -33,7 +33,11 @@ def create_attendance(payload: dict):
         )
     except Error as exc:
         if exc.errno == 1062:
-            raise AppError(f'Student code "{student_code}" already exists in attendance.', "CONFLICT", 409)
+            raise AppError(
+                f'Attendance for student "{student_code}" on "{date}" already exists.',
+                "CONFLICT",
+                409,
+            )
         raise
 
     entry_id = f"AT{str(cursor.lastrowid).zfill(4)}"
